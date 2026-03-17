@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhinay Chaudhary | Product Data Lead</title>
+  <meta name="description" content="Product-minded Martech and Data leader with 13+ years of experience building systems that drive growth, engagement, and automation." />
+  <style>
+    /* ââ Reset ââ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #080c14; color: #e2e8f0; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #080c14; }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 3px; }
+
+    /* ââ Tokens ââ */
+    :root {
+      --accent: #6366f1;
+      --accent2: #06b6d4;
+      --card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.07);
+      --muted: #64748b;
+      --subtle: #94a3b8;
+    }
+
+    /* ââ Nav ââ */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #818cf8, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo span { font-weight: 400; opacity: 0.7; }
+    nav ul { display: flex; gap: 1.8rem; list-style: none; }
+    nav ul a { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--subtle); transition: color 0.2s; }
+    nav ul a:hover { color: #fff; }
+
+    /* ââ Hero ââ */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 6% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(99,102,241,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(6,182,212,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      max-width: 1140px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 1rem; border-radius: 999px; margin-bottom: 1.4rem;
+      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3);
+      font-size: 0.82rem; color: #a5b4fc; letter-spacing: 0.06em;
+    }
+    .green-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)} 50%{box-shadow:0 0 0 5px rgba(34,197,94,0)} }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 20%, #a5b4fc 60%, #67e8f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: var(--subtle);
+      margin-top: 0.6rem; margin-bottom: 0.4rem;
+    }
+    .hero-role strong { color: #a5b4fc; }
+    .hero-loc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .hero-loc span { margin-right: 1rem; }
+    .hero-desc { max-width: 540px; color: #64748b; font-size: 0.97rem; margin-bottom: 2.2rem; line-height: 1.75; }
+    .btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.7rem 1.6rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff; border: none;
+      box-shadow: 0 4px 18px rgba(99,102,241,0.38);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(99,102,241,0.5); }
+    .btn-ghost {
+      background: transparent; color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: #a5b4fc; background: rgba(99,102,241,0.08); }
+
+    /* Photo card */
+    .photo-card {
+      position: relative; display: flex; justify-content: center;
+    }
+    .photo-wrap {
+      width: 260px; height: 260px; border-radius: 50%;
+      position: relative;
+    }
+    .photo-wrap::before {
+      content: '';
+      position: absolute; inset: -3px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      z-index: 0;
+    }
+    /* ââ PHOTO ââ Replace the .initials-avatar block below with:
+       <img src="your-photo.jpg" alt="Abhinay Chaudhary" style="...">
+       once you add your photo file next to index.html */
+    .initials-avatar {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0c1a2e 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+    .initials-avatar img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+    .initials-text {
+      font-size: 4rem; font-weight: 800;
+      background: linear-gradient(135deg, #818cf8, #67e8f9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .photo-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: #080c14; border: 2px solid var(--border);
+      border-radius: 10px; padding: 0.4rem 0.7rem;
+      font-size: 0.72rem; color: #94a3b8; line-height: 1.3;
+      z-index: 2;
+    }
+    .photo-badge strong { color: #22c55e; display: block; font-size: 0.8rem; }
+
+    /* ââ Metrics bar ââ */
+    .metrics-bar {
+      background: rgba(255,255,255,0.025); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 2rem 6%;
+    }
+    .metrics-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .metric { text-align: center; padding: 0.5rem; }
+    .metric-num { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #818cf8, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .metric-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ââ Generic section wrapper ââ */
+    .section { padding: 90px 6%; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-head { margin-bottom: 3rem; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; }
+    .divider { width: 40px; height: 3px; background: linear-gradient(90deg, #6366f1, #06b6d4); border-radius: 2px; margin-top: 0.8rem; }
+
+    /* ââ About ââ */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+    .about-text p { color: #94a3b8; margin-bottom: 1.1rem; font-size: 0.96rem; }
+    .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .highlight-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem; transition: border-color 0.2s;
+    }
+    .highlight-card:hover { border-color: rgba(99,102,241,0.35); }
+    .h-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .h-num { font-size: 1.5rem; font-weight: 700; color: #a5b4fc; line-height: 1.2; }
+    .h-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; }
+
+    /* ââ Experience Timeline ââ */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, #6366f1 0%, #06b6d4 50%, transparent 100%);
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; padding-bottom: 3rem; padding-left: 2rem; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -2.55rem; top: 0.35rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #6366f1; border: 2px solid #080c14;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+    }
+    .tl-dot.current { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.25); animation: pulse 2s infinite; }
+    .tl-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .tl-card:hover { border-color: rgba(99,102,241,0.3); transform: translateX(4px); }
+    .tl-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .tl-title { font-size: 1.05rem; font-weight: 700; color: #e2e8f0; }
+    .tl-company { font-size: 0.9rem; color: #a5b4fc; font-weight: 600; margin-top: 0.15rem; }
+    .tl-date { font-size: 0.78rem; color: var(--muted); white-space: nowrap; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .tl-loc { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; margin-top: 0.25rem; }
+    .tl-desc { font-size: 0.88rem; color: #64748b; line-height: 1.7; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tl-tag { font-size: 0.72rem; padding: 0.18rem 0.55rem; border-radius: 4px; background: rgba(99,102,241,0.1); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+    .tl-tag.cyan { background: rgba(6,182,212,0.1); color: #67e8f9; border-color: rgba(6,182,212,0.2); }
+
+    /* ââ Skills ââ */
+    .skills-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .skill-cat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .skill-cat-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 500; transition: all 0.2s;
+    }
+    .pill-indigo { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.22); color: #a5b4fc; }
+    .pill-cyan { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.22); color: #67e8f9; }
+    .pill-emerald { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.22); color: #6ee7b7; }
+    .pill-amber { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.22); color: #fcd34d; }
+    .pill:hover { transform: translateY(-1px); opacity: 0.85; }
+
+    /* ââ Certifications ââ */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .cert-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-card:hover { border-color: rgba(99,102,241,0.35); transform: translateY(-2px); }
+    .cert-icon {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .cert-body {}
+    .cert-name { font-size: 0.9rem; font-weight: 600; color: #e2e8f0; line-height: 1.35; margin-bottom: 0.3rem; }
+    .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+    /* ââ Education ââ */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.6rem;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: rgba(6,182,212,0.3); }
+    .edu-inst { font-size: 1rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.3rem; }
+    .edu-degree { font-size: 0.88rem; color: #67e8f9; margin-bottom: 0.4rem; }
+    .edu-meta { font-size: 0.78rem; color: var(--muted); }
+    .edu-grade { display: inline-block; margin-top: 0.6rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.75rem; background: rgba(16,185,129,0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+
+    /* ââ Contact ââ */
+    #contact {
+      padding: 90px 6%;
+      background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, rgba(6,182,212,0.05) 100%);
+      border-top: 1px solid var(--border);
+    }
+    .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { margin-bottom: 0.8rem; }
+    .contact-inner p { color: var(--subtle); font-size: 0.96rem; margin-bottom: 2rem; }
+    .contact-cards { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .contact-card {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.7rem 1.3rem; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-size: 0.88rem; color: #cbd5e1;
+      transition: all 0.2s;
+    }
+    .contact-card:hover { border-color: rgba(99,102,241,0.4); color: #a5b4fc; background: rgba(99,102,241,0.08); }
+
+    /* ââ Footer ââ */
+    footer { text-align: center; padding: 1.8rem 6%; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+    footer strong { color: var(--subtle); }
+
+    /* ââ Responsive ââ */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .photo-card { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .metrics-inner { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 560px) {
+      nav ul { display: none; }
+      .metrics-inner { grid-template-columns: repeat(2,1fr); }
+      .about-highlights { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ââ Navigation ââ -->
+<nav>
+  <div class="logo">Abhinay <span>Chaudhary</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ââ Hero ââ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span class="green-dot"></span>
+        Open to Director-level Analytics &amp; Data roles
+      </div>
+      <h1 class="hero-name">Abhinay<br>Chaudhary</h1>
+      <p class="hero-role">Product Data Lead Â· <strong>Property Finder</strong></p>
+      <p class="hero-loc">
+        <span>ð Dubai, UAE</span>
+        <span>ð IIT DMS</span>
+        <span>ð 13+ Years</span>
+      </p>
+      <p class="hero-desc">
+        Product-minded Martech &amp; Data leader architecting CDP ecosystems that connect user behavior, identity, and activation across every channel. I turn noisy events into usable signals â and usable signals into revenue.
+      </p>
+      <div class="btn-row">
+        <a href="#experience" class="btn btn-primary">View Experience â</a>
+        <a href="https://www.linkedin.com/in/abhinaychaudhary/" target="_blank" class="btn btn-ghost">ð¼ LinkedIn</a>
+        <a href="mailto:er.abhinay2011@gmail.com" class="btn btn-ghost">âï¸ Email Me</a>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-wrap">
+        <!-- ââ PHOTO INSTRUCTIONS ââââââââââââââââââââââââââââââââââââââââââ
+             To display your actual photo:
+             1. Save your photo as "photo.jpg" in the same folder as this file
+             2. Delete the <div class="initials-text">AC</div> line below
+             3. Uncomment the <img> tag below
+             ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+        <div class="initials-avatar">
+          <!-- <img src="photo.jpg" alt="Abhinay Chaudhary"> -->
+          <div class="initials-text">AC</div>
+        </div>
+      </div>
+      <div class="photo-badge">
+        <strong>â Available</strong>
+        Dubai, UAE
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ââ Metrics Bar ââ -->
+<div class="metrics-bar">
+  <div class="metrics-inner">
+    <div class="metric">
+      <div class="metric-num">13+</div>
+      <div class="metric-label">Years of Experience</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">+12%</div>
+      <div class="metric-label">Revenue Uplift via AI Segmentation</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">98%+</div>
+      <div class="metric-label">Data Accuracy via Governance Frameworks</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">20%</div>
+      <div class="metric-label">Faster Time-to-Insight via Automation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ââ About ââ -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-tag">About Me</p>
+      <h2>The intersection of data, product &amp; growth</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a product-minded Martech and Data leader with 13+ years of experience building systems that drive growth, engagement, and automation. Currently at <strong style="color:#a5b4fc">Property Finder</strong>, I lead Martech and customer data strategy â architecting a CDP ecosystem that connects user behavior, identity, and activation across every channel.</p>
+        <p>I work at the intersection of data design, behavioral intelligence, and AI enablement â leading initiatives that turn noisy events into usable signals, unify fragmented identities, and activate customer journeys in real time.</p>
+        <p>From building profile stitching logic to integrating predictive lead scoring, I ensure the foundation is in place for smarter decisions and scalable personalization.</p>
+        <p>Always looking to build smarter, faster feedback loops between data, product, and growth.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="h-icon">ð</div>
+          <div class="h-num">+8â12%</div>
+          <div class="h-label">Revenue uplift through AI-led segmentation &amp; personalization</div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">â¡</div>
+          <div class="h-num">~6%</div>
+          <div class="h-label">Cost savings from automated analytics pipelines</div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">ð¤</div>
+          <div class="h-num">~15%</div>
+          <div class="h-label">ROI &amp; retention improvement via predictive models</div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">ð¯</div>
+          <div class="h-num">98%+</div>
+          <div class="h-label">Data accuracy via standardized taxonomy &amp; validation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ââ Experience ââ -->
+<section id="experience" class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-tag">Career Journey</p>
+      <h2>Professional Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+
+      <!-- 1 -->
+      <div class="tl-item">
+        <div class="tl-dot current"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Product Data Lead</div>
+              <div class="tl-company">Property Finder</div>
+            </div>
+            <span class="tl-date">Sep 2024 â Present</span>
+          </div>
+          <div class="tl-loc">ð Dubai, UAE Â· Hybrid</div>
+          <div class="tl-desc">Leading data governance and product analytics, driving impactful decision-making across the organization through program leadership, agile delivery, and advanced data visualization.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Program Leadership</span>
+            <span class="tl-tag">Agile</span>
+            <span class="tl-tag">Business Analytics</span>
+            <span class="tl-tag cyan">Data Visualization</span>
+            <span class="tl-tag cyan">Pattern Recognition</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Senior Manager â Data &amp; Digital Analytics</div>
+              <div class="tl-company">The Smart Cube</div>
+            </div>
+            <span class="tl-date">Dec 2021 â Jan 2024</span>
+          </div>
+          <div class="tl-loc">ð Remote Â· 2 yrs 2 mos</div>
+          <div class="tl-desc">Led digital analytics projects across omnichannel marketing, CLTV, predictive analytics, market mix modelling, and resource optimization. Drove thought leadership and established scalable best practices in digital programs using machine learning techniques: segmentation, recommendation engines, propensity models, and forecasting.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Omnichannel Analytics</span>
+            <span class="tl-tag">CLTV</span>
+            <span class="tl-tag">Market Mix Modelling</span>
+            <span class="tl-tag cyan">Predictive Analytics</span>
+            <span class="tl-tag cyan">Customer Journey Mapping</span>
+            <span class="tl-tag">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Principal Architect â Digital &amp; Data Analytics</div>
+              <div class="tl-company">Nagarro</div>
+            </div>
+            <span class="tl-date">Nov 2020 â Dec 2021</span>
+          </div>
+          <div class="tl-loc">ð Gurgaon, India Â· 1 yr 2 mos</div>
+          <div class="tl-desc">Architected enterprise-scale digital and data analytics solutions, leading marketing technology strategy, CDP implementation, e-commerce optimization, and data-driven marketing campaigns. Drove stakeholder management and delivery across complex, multi-channel environments on GCP.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Enterprise Architecture</span>
+            <span class="tl-tag">CDP</span>
+            <span class="tl-tag">GCP</span>
+            <span class="tl-tag cyan">Marketing Technology</span>
+            <span class="tl-tag cyan">E-commerce Optimization</span>
+            <span class="tl-tag">Stakeholder Management</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Business Solutions Specialist</div>
+              <div class="tl-company">Adobe</div>
+            </div>
+            <span class="tl-date">Apr 2019 â Mar 2020</span>
+          </div>
+          <div class="tl-loc">ð 1 yr</div>
+          <div class="tl-desc">Served as analytics advisory lead for enterprise clients, providing insights through descriptive and predictive analytics on clickstream data. Led implementation and management of web &amp; mobile analytics tracking, digital tag solutions, and drove cross-functional analytics evangelization.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Adobe Analytics</span>
+            <span class="tl-tag">Clickstream Analysis</span>
+            <span class="tl-tag">Tag Management</span>
+            <span class="tl-tag cyan">SAS Â· R</span>
+            <span class="tl-tag cyan">Mobile Analytics</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Digital Transformation Consultant</div>
+              <div class="tl-company">EY (Ernst &amp; Young)</div>
+            </div>
+            <span class="tl-date">Nov 2016 â Apr 2019</span>
+          </div>
+          <div class="tl-loc">ð Gurgaon, India Â· 2 yrs 6 mos</div>
+          <div class="tl-desc">Delivered business solutions on Adobe Marketing Cloud (Omniture, Campaign, Audience Manager, Test &amp; Target, DTM) and Google Marketing Cloud (GA, AdWords, oubleClick, GTM). Conducted regression modelling, sentiment analysis using R, and led enterprise tag management &amp; analytics implementation.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Adobe Marketing Cloud</span>
+            <span class="tl-tag">Google Marketing Cloud</span>
+            <span class="tl-tag">DTM / GTM</span>
+            <span class="tl-tag cyan">Regression Modelling</span>
+            <span class="tl-tag cyan">Sentiment Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Sr. Digital Analyst</div>
+              <div class="tl-company">Nagarro</div>
+            </div>
+            <span class="tl-date">Jun 2016 â Oct 2016</span>
+          </div>
+          <div class="tl-loc">ð Gurgaon, India Â· 5 mos</div>
+          <div class="tl-desc">Designed and developed analytics configurations for Adobe/Webtrends tools, conducted technical assessments, built reports and dashboards, and provided tag management solutions via Google Tag Manager and Tealium.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Adobe Analy9tics</span>
+            <span class="tl-tag">Webtrends</span>
+            <span class="tl-tag cyan">GTM / Tealium</span>
+            <span class="tl-tag cyan">Funnel Conversion</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Digital Analyst</div>
+              <div class="tl-company">Annalect (Omnicom Media Group)</div>
+            </div>
+            <span class="tl-date">Jul 2015 â Jun 2016</span>
+          </div>
+          <div class="tl-loc">ð Gurgaon, India Â· 1 yr</div>
+          <div class="tl-desc">Involved in analytics consulting and digital planning projects, helping develop and execute clients' digital strategies. Drove core insights from data to create plans improving the digital experience.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Analytics Consulting</span>
+            <span class="tl-tag cyan">Digital Strategy</span>
+            <span class="tl-tag cyan">Digital Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-title">Sr. Marketing Associate</div>
+              <div class="tl-company">Center for Technology and Development (CTD)</div>
+            </div>
+            <span class="tl-date">Jan 2012 â Dec 2014</span>
+          </div>
+          <div class="tl-loc">ð New Delhi, India Â· 3 yrs</div>
+          <div class="tl-desc">Performance monitoring of global websites using GTM and Omniture. Led click stream analysis, site performance reporting, and implemented JIRA for team process management. Delivered tech talks, mentored analysts, and contributed to marketing strategy and campaign planning.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Omniture</span>
+            <span class="tl-tag">GTM</span>
+            <span class="tl-tag">JIRA</span>
+            <span class="tl-tag cyan">Click Stream Analysis</span>
+            <span class="tl-tag cyan">Mentoring</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /timeline -->
+  </div>
+</section>
+
+<!-- ââ Skills ââ -->
+<section id="skills" class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-tag">Expertise</p>
+      <h2>Skills &amp; Technologies</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-sections">
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">Data &amp; Analytics</div>
+        <div class="skill-pills">
+          <span class="pill pill-indigo">Data Analytics</span>
+          <span class="pill pill-indigo">Product Analytics</span>
+          <span class="pill pill-indigo">Business Analytics</span>
+          <span class="pill pill-indigo">Data Governance</span>
+          <span class="pill pill-indigo">Data Visualization</span>
+          <span class="pill pill-indigo">Business Intelligence</span>
+          <span class="pill pill-indigo">Pattern Recognition</span>
+          <span class="pill pill-indigo">LookML</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">Marketing Technology</div>
+        <div class="skill-pills">
+          <span class="pill pill-cyan">Adobe Analytics</span>
+          <span class="pill pill-cyan">Adobe CDP / RTCDP</span>
+          <span class="pill pill-cyan">Adobe Campaign (SFMC)</span>
+          <span class="pill pill-cyan">Google Analytics</span>
+          <span class="pill pill-cyan">GTM / DTM / Tealium</span>
+          <span class="pill pill-cyan">Marketing Automation</span>
+          <span class="pill pill-cyan">Omnichannel Marketing</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">AI &amp; Machine Learning</div>
+        <div class="skill-pills">
+          <span class="pill pill-emerald">Predictive Analytics</span>
+          <span class="pill pill-emerald">Segmentation &amp; Clustering</span>
+          <span class="pill pill-emerald">Recommendation Engines</span>
+          <span class="pill pill-emerald">Propensity Modelling</span>
+          <span class="pill pill-emerald">Market Mix Modelling</span>
+          <span class="pill pill-emerald">Sentiment Analysis</span>
+          <span class="pill pill-emerald">A/B Testing</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">Platform &amp; Architecture</div>
+        <div class="skill-pills">
+          <span class="pill pill-amber">CDP Architecture</span>
+          <span class="pill pill-amber">Google Cloud Platform</span>
+          <span class="pill pill-amber">Real-time Streaming</span>
+          <span class="pill pill-amber">Identity Resolution</span>
+          <span class="pill pill-amber">Privacy &amp; Consent Mgmt</span>
+          <span class="pill pill-amber">Enterprise Architecture</span>
+          <span class="pill pill-amber">Technical Product Mgmt</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">Leadership &amp; Strategy</div>
+        <div class="skill-pills">
+          <span class="pill pill-indigo">Program Leadership</span>
+          <span class="pill pill-indigo">Agile Methodologies</span>
+          <span class="pill pill-indigo">Stakeholder Management</span>
+          <span class="pill pill-indigo">Marketing Strategy</span>
+          <span class="pill pill-indigo">Customer Journey Mapping</span>
+          <span class="pill pill-indigo">CLTV Strategy</span>
+          <span class="pill pill-indigo">Product Management</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">Tools &amp; Platforms</div>
+        <div class="skill-pills">
+          <span class="pill pill-cyan">SAS</span>
+          <span class="pill pill-cyan">R</span>
+          <span class="pill pill-cyan">JIRA</span>
+          <span class="pill pill-cyan">Looker / LookML</span>
+          <span class="pill pill-cyan">DoubleClick</span>
+          <span class="pill pill-cyan">AdWords</span>
+          <span class="pill pill-cyan">Tealeaf</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ââ Certifications ââ -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-tag">Credentials</p>
+      <h2>Licenses &amp; Certifications</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(234,67,53,0.1)">ð</div>
+        <div class="cert-body">
+          <div class="cert-name">Adobe Certified Professional â Real-Time CDP Business Practitioner</div>
+          <div class="cert-issuer">Adobe Â· Issued 2023</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(234,67,53,0.1)">ð</div>
+        <div class="cert-body">
+          <div class="cert-name">Adobe Certified Expert â Adobe Analytics Business Practitioner</div>
+          <div class="cert-issuer">Adobe Â· Certified Expert</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(66,133,244,0.1)">âï¸</div>
+        <div class="cert-body">
+          <div class="cert-name">Developing Data Models with LookML</div>
+          <div class="cert-issuer">Google Â· Issued Sep 2023 Â· ID: 5195813</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(16,185,129,0.1)">âï¸</div>
+        <div class="cert-body">
+          <div class="cert-name">Six Sigma White Belt Certification</div>
+          <div class="cert-issuer">Official Certification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ââ Education ââ -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-tag">Education</p>
+      <h2>Academic Background</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-inst">Department of Management Studies, IIT</div>
+        <div class="edu-degree">PG Â· Telecom Technology &amp; Management</div>
+        <div class="edu-meta">2012 â 2013 Â· Branding, Marketing Management, Financial Workshop, Advertising &amp; Telecom</div>
+        <span class="edu-grade">Grade: A</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-inst">Taksila Public School</div>
+        <div class="edu-degree">Sr. Secondary Â· Science</div>
+        <div class="edu-meta">1991 â 2006 Â· Cricket Â· One-act Play Â· Magazine Editor Â· Head Boy</div>
+        <span class="edu-grade">Grade: A+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ââ Contact ââ -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-tag" style="text-align:center;margin-bottom:0.4rem">Get In Touch</p>
+    <h2>Let's Build Something Together</h2>
+    <div class="divider" style="margin:0.8rem auto 1.5rem"></div>
+    <p>Open to Director-level opportunities in Marketing Analytics, Data Leadership, and Digital Transformation. Based in Dubai, available globally.</p>
+    <div class="contact-cards">
+      <a href="mailto:er.abhinay2011@gmail.com" class="contact-card">âï¸ er.abhinay2011@gmail.com</a>
+      <a href="https://www.linkedin.com/in/abhinaychaudhary/" target="_blank" class="contact-card">ð¼ LinkedIn</a>
+      <span class="contact-card">ð Dubai, UAE</span>
+    </div>
+    <a href="mailto:er.abhinay2011@gmail.com" class="btn btn-primary" style="margin-top:0.5rem">Send Me a Message â</a>
+  </div>
+</section>
+
+<!-- ââ Footer ââ -->
+<footer>
+  <p>Designed &amp; Built by <strong>Abhinay Chaudhary</strong> Â· Dubai, UAE Â· 2026 &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/abhinaychaudhary/" style="color:#6366f1">linkedin.com/in/abhinaychaudhary</a></p>
+</footer>
+
+</body>
+</html>
